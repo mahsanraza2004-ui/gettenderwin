@@ -164,7 +164,7 @@ body.talk #discuss{display:block}body.talk main>section:not(#discuss){display:no
 var form=document.getElementById('form'),thanks=document.getElementById('thanks'),note=document.getElementById('status');
 form.addEventListener('submit',function(e){
   e.preventDefault();
-  var btn=form.querySelector('button'),data={access_key:'cfed001c-1ac9-42b0-af72-3799d45af663',subject:'Tender enquiry'};
+  var btn=form.querySelector('button'),data={access_key:'422cdb81-d6f4-4ea5-a39f-69338b3d7a8d',subject:'Tender enquiry'};
   new FormData(form).forEach(function(v,k){data[k]=v});
   btn.disabled=true;btn.textContent='Sending...';note.textContent='';
   fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
