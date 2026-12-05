@@ -164,10 +164,10 @@ body.talk #discuss{display:block}body.talk main>section:not(#discuss){display:no
 var form=document.getElementById('form'),thanks=document.getElementById('thanks'),note=document.getElementById('status');
 form.addEventListener('submit',function(e){
   e.preventDefault();
-  var btn=form.querySelector('button'),data={_subject:'Tender enquiry'};
+  var btn=form.querySelector('button'),data={access_key:'cfed001c-1ac9-42b0-af72-3799d45af663',subject:'Tender enquiry'};
   new FormData(form).forEach(function(v,k){data[k]=v});
   btn.disabled=true;btn.textContent='Sending...';note.textContent='';
-  fetch('https://formsubmit.co/ajax/info@gettenderwin.site',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
   .then(function(r){return r.json()})
   .then(function(j){if(String(j.success)!=='true')throw 0;form.reset();form.hidden=true;thanks.hidden=false})
   .catch(function(){note.textContent='Sorry, your message was not sent. Please email us at info@gettenderwin.site.'})
